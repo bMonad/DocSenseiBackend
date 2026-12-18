@@ -41,7 +41,7 @@ class Settings(BaseSettings):
   history_turns: int = 6
   history_max_chars: int = 4_000
 
-  cors_origins: list[str] = ["http://localhost:5173", "https://docsensei-ai.web.app/"]
+  cors_origins: list[str] = ["http://localhost:5173", "https://docsensei-ai.web.app"]
 
 @lru_cache
 def get_settings() -> Settings:
