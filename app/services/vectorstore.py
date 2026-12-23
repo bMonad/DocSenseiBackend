@@ -15,7 +15,7 @@ from app.config import get_settings
 from app.domain import Section
 
 log = logging.getLogger(__name__)
-_EMBEDDING_BATCH_SIZE = 32
+_EMBEDDING_BATCH_SIZE = 64
 
 
 class LocalFastEmbeddings(Embeddings):
