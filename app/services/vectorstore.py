@@ -15,6 +15,7 @@ from app.config import get_settings
 from app.domain import Section
 
 log = logging.getLogger(__name__)
+_EMBEDDING_BATCH_SIZE = 32
 
 
 class LocalFastEmbeddings(Embeddings):
@@ -26,7 +27,7 @@ class LocalFastEmbeddings(Embeddings):
 
   def embed_documents(self, texts: list[str]) -> list[list[float]]:
     with self._lock:
-      return [v.tolist() for v in self._model.embed(texts)]
+      return [v.tolist() for v in self._model.embed(texts, batch_size=_EMBEDDING_BATCH_SIZE)]
   
   def embed_query(self, texts: str) -> list[float]:
     with self._lock:
